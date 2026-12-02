@@ -1,193 +1,1414 @@
-/* ==========================================================================
-   Login page: balanced two-column auth layout and aligned form controls.
-   Scoped to .auth-login so other auth pages keep their existing styles.
-   ========================================================================== */
+/* =========================================
+   SKILLORA - PREMIUM COMPACT LOGIN PAGE
+   Login-specific styles only
+========================================= */
 
-.auth-login {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100vh;
-  min-height: 100svh;
-  overflow-x: clip;
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.login-page {
+    margin: 0;
+    min-height: 100vh;
+    background: #f8f8f0;
+    color: #102d38;
 }
 
-.auth-login .auth-aside {
-  min-width: 0;
-  padding: clamp(32px, 4vw, 56px);
-}
+.login-page .auth-login {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
-.auth-login .auth-aside-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  padding: clamp(28px, 6vh, 72px) 0;
-}
-
-.auth-login .auth-aside h2 {
-  max-width: 15ch;
-  font-size: clamp(1.75rem, 2.6vw, 2.25rem);
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-.auth-login .auth-aside ul {
-  gap: 14px;
-  margin-top: 26px;
-}
-
-.auth-login .auth-aside li {
-  align-items: flex-start;
-  line-height: 1.5;
-}
-
-.auth-login .auth-aside .quote {
-  max-width: 36ch;
-  margin-top: 24px;
-}
-
-.auth-login .auth-main {
-  min-width: 0;
-  padding: clamp(32px, 5vw, 64px) clamp(16px, 4vw, 48px);
-}
-
-.auth-login .auth-card {
-  width: 100%;
-  max-width: 420px;
-  min-width: 0;
-}
-
-.auth-login .auth-card h1 {
-  margin-bottom: 10px;
-  font-size: clamp(1.875rem, 3vw, 2.125rem);
-}
-
-.auth-login .auth-card > p {
-  max-width: 38ch;
-  margin-bottom: 28px;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-}
-
-.auth-login .auth-card form {
-  width: 100%;
-}
-
-.auth-login .field {
-  min-width: 0;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.auth-login .field > label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-.auth-login .input-group {
-  position: relative;
-  display: block;
-  width: 100%;
-  min-width: 0;
-}
-
-.auth-login .input-group .input {
-  width: 100%;
-  min-width: 0;
-  height: 48px;
-  padding-left: 44px;
-  padding-right: 14px;
-  caret-color: var(--primary);
-}
-
-.auth-login .input-group.has-reveal .input {
-  padding-right: 48px;
-}
-
-.auth-login .input-icon {
-  position: absolute;
-  top: 50%;
-  left: 14px;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  color: var(--muted);
-  pointer-events: none;
-  transform: translateY(-50%);
-  transition: color 0.15s;
-}
-
-.auth-login .input-icon .ico {
-  display: block;
-  width: 18px;
-  height: 18px;
-}
-
-.auth-login .input-group:focus-within .input-icon {
-  color: var(--primary);
-}
-
-.auth-login .field.has-error .input-icon {
-  color: var(--danger);
-}
-
-.auth-login .input-group .reveal {
-  top: 50%;
-  right: 6px;
-  width: 36px;
-  height: 36px;
-  transform: translateY(-50%);
-}
-
-.auth-login form .btn-block {
-  height: 48px;
-  margin-top: 4px;
-}
-
-.auth-login .auth-links {
-  margin-top: 24px;
-  font-size: 0.875rem;
-  line-height: 1.6;
-}
-
-.auth-login .auth-links + .auth-links {
-  margin-top: 10px;
-}
-
-.auth-login .auth-links a {
-  font-weight: 500;
-}
-
-@media (max-width: 900px) {
-  .auth-login {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .auth-login .auth-aside {
-    display: none;
-  }
-
-  .auth-login .auth-main {
     min-height: 100vh;
     min-height: 100svh;
-    padding: clamp(28px, 7vh, 56px) clamp(16px, 5vw, 32px);
-  }
 }
 
-@media (max-width: 480px) {
-  .auth-login .auth-card h1 {
-    font-size: 1.875rem;
-  }
 
-  .auth-login .auth-card > p {
-    margin-bottom: 24px;
-  }
+/* =========================================
+   LEFT PANEL
+========================================= */
 
-  .auth-login .field {
+.login-page .auth-aside {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 22px;
+
+    padding: 28px clamp(28px, 4vw, 60px);
+
+    background: linear-gradient(
+        135deg,
+        #f8f9ef 10%,
+        #eef4e5 50%,
+        #d3e8cf 100%
+    );
+
+    color: #102d38;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+
+/* =========================================
+   DECORATIVE BACKGROUND
+========================================= */
+
+.login-page .login-background {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+
+    z-index: -1;
+}
+
+.login-page .login-wave {
+    position: absolute;
+    pointer-events: none;
+}
+
+.login-page .wave-one {
+    width: 85%;
+    height: 115%;
+
+    right: -55%;
+    top: -20%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #afd6af,
+        #dcebd0 75%
+    );
+
+    transform: rotate(22deg);
+    opacity: 0.75;
+}
+
+.login-page .wave-two {
+    width: 145%;
+    height: 65%;
+
+    left: -30%;
+    bottom: -25%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        150deg,
+        #d6e9cc,
+        #a8d1ad
+    );
+
+    transform: rotate(-13deg);
+    opacity: 0.8;
+}
+
+.login-page .wave-three {
+    width: 110%;
+    height: 45%;
+
+    right: -55%;
+    bottom: -27%;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        145deg,
+        #91c5a6,
+        #6eae90
+    );
+
+    transform: rotate(-25deg);
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.login-page .login-brand {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    gap: 10px;
+    padding: 0;
+
+    color: #102d38;
+
+    font-family: var(--font-body);
+    font-size: 28px;
+    font-weight: 750;
+
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.login-page .login-brand:hover {
+    color: #00584e;
+}
+
+.login-page .auth-aside .brand-mark {
+    width: 34px;
+    height: 34px;
+
+    flex-shrink: 0;
+
+    background-color: transparent !important;
+}
+
+
+/* =========================================
+   WELCOME CONTENT
+========================================= */
+
+.login-page .login-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.login-page .login-copy h2 {
+    max-width: 18ch;
+
+    color: #102d38;
+
+    font-family: var(--font-display);
+    font-size: clamp(30px, 2.8vw, 38px);
+    font-weight: 650;
+
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+
+    margin: 0 0 20px;
+}
+
+.login-page .login-copy h2 span {
+    position: relative;
+    display: inline-block;
+}
+
+.login-page .login-copy h2 span::after {
+    content: "";
+
+    position: absolute;
+
+    left: 12%;
+    bottom: -7px;
+
+    width: 88%;
+    height: 8px;
+
+    border-top: 3px solid #63a34d;
+    border-radius: 50%;
+
+    transform: rotate(-3deg);
+}
+
+.login-page .login-tagline {
+    margin: 0 0 16px;
+
+    color: #52625b;
+
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   BENEFITS LIST
+========================================= */
+
+.login-page .login-benefits {
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    display: grid;
+    gap: 10px;
+}
+
+.login-page .login-benefits li {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #183b38;
+
+    font-size: 13px;
+    font-weight: 450;
+
+    line-height: 1.5;
+}
+
+.login-page .login-check {
+    width: 20px;
+    height: 20px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: none;
+
+    background: #559c48;
+    color: #ffffff;
+
+    border-radius: 50%;
+
+    box-shadow: 0 3px 7px #36782c20;
+}
+
+.login-page .login-check .ico,
+.login-page .login-benefits .login-check.ico {
+    width: 12px;
+    height: 12px;
+
+    color: #ffffff;
+    margin: 0;
+}
+
+
+/* =========================================
+   WORKSPACE ILLUSTRATION
+========================================= */
+
+.login-page .login-art {
+    position: relative;
+
+    width: min(100%, 400px);
+    aspect-ratio: 1.72;
+
+    margin: 0 auto 8px;
+
+    flex: none;
+
+    font-size: 10px;
+
+    isolation: isolate;
+}
+
+.login-page .art-glow {
+    position: absolute;
+
+    width: 85%;
+    height: 70%;
+
+    left: 8%;
+    bottom: 0;
+
+    background: #68b58a40;
+
+    filter: blur(24px);
+
+    border-radius: 50%;
+
+    z-index: -1;
+}
+
+
+/* =========================================
+   DECORATIVE RAYS
+========================================= */
+
+.login-page .art-rays {
+    position: absolute;
+
+    top: 0;
+    right: 9%;
+
+    width: 30px;
+    height: 35px;
+}
+
+.login-page .art-rays i {
+    position: absolute;
+
+    width: 3px;
+    height: 14px;
+
+    border-radius: 10px;
+
+    background: #087263;
+}
+
+.login-page .art-rays i:nth-child(1) {
+    top: 0;
+    left: 4px;
+
+    transform: rotate(20deg);
+}
+
+.login-page .art-rays i:nth-child(2) {
+    top: 8px;
+    left: 15px;
+
+    transform: rotate(48deg);
+}
+
+.login-page .art-rays i:nth-child(3) {
+    top: 20px;
+    left: 22px;
+
+    transform: rotate(80deg);
+}
+
+
+/* =========================================
+   DASHBOARD BACKGROUND
+========================================= */
+
+.login-page .art-board-back {
+    position: absolute;
+
+    left: 15%;
+    top: 7%;
+
+    width: 72%;
+    height: 82%;
+
+    background: linear-gradient(
+        145deg,
+        #c4e4d4,
+        #6cae98
+    );
+
+    border: 1px solid #a2cdb8;
+    border-radius: 16px;
+
+    transform: rotate(-4deg) skewX(-7deg);
+
+    box-shadow: 0 12px 22px #245c3926;
+}
+
+
+/* =========================================
+   MAIN DASHBOARD
+========================================= */
+
+.login-page .art-board {
+    position: absolute;
+
+    top: 12%;
+    left: 17%;
+
+    width: 72%;
+    height: 81%;
+
+    padding: 3%;
+
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #e6f4e9
+    );
+
+    border: 2px solid #f8fff9;
+    border-radius: 16px;
+
+    box-shadow:
+        5px 6px 0 #8dbfae,
+        8px 12px 20px #1b5e4130;
+
+    transform: rotate(5deg) skewX(-5deg);
+}
+
+.login-page .art-brand {
+    display: flex;
+    align-items: center;
+
+    gap: 5px;
+
+    margin-bottom: 7px;
+
+    color: #102d38;
+
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.login-page .art-brand .brand-mark {
+    width: 18px;
+    height: 18px;
+}
+
+.login-page .art-dashboard {
+    display: flex;
+
+    gap: 7px;
+
+    height: calc(100% - 25px);
+}
+
+
+/* =========================================
+   DASHBOARD SIDEBAR
+========================================= */
+
+.login-page .art-sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 11px;
+
+    width: 17%;
+
+    flex: none;
+
+    padding: 10px 4px;
+
+    background: linear-gradient(
+        180deg,
+        #00584e,
+        #16816c
+    );
+
+    color: #effbf1;
+
+    border-radius: 8px;
+}
+
+.login-page .art-sidebar .ico {
+    width: 15px;
+    height: 15px;
+}
+
+.login-page .art-dashboard-content {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* =========================================
+   PROJECT MATCH CARD
+========================================= */
+
+.login-page .art-match-card {
+    background: #fffefa;
+
+    border: 1px solid #e1ecdf;
+    border-radius: 10px;
+
+    padding: 9px;
+
+    box-shadow: 0 5px 15px #245c3915;
+}
+
+.login-page .art-match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 5px;
+}
+
+.login-page .art-match-title {
+    display: flex;
+    align-items: center;
+
+    gap: 4px;
+
+    color: #102d38;
+
+    font-size: 10px;
+}
+
+.login-page .art-match-title .ico {
+    color: #087263;
+
+    width: 16px;
+    height: 16px;
+}
+
+.login-page .art-match-badge {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 3px;
+
+    padding: 3px 6px;
+
+    background: linear-gradient(
+        135deg,
+        #77b94e,
+        #49943a
+    );
+
+    color: #ffffff;
+
+    border-radius: 30px;
+
+    font-size: 8px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-shadow: 0 3px 7px #559c4830;
+}
+
+.login-page .art-match-badge .ico {
+    width: 9px;
+    height: 9px;
+}
+
+.login-page .art-match-card h3 {
+    margin: 8px 0 7px;
+
+    font-family: var(--font-body);
+    font-size: 10px;
+    font-weight: 650;
+
+    line-height: 1.4;
+}
+
+.login-page .art-skills {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 4px;
+}
+
+.login-page .art-skills span {
+    padding: 3px 6px;
+
+    background: #e6f0df;
+    color: #214a3b;
+
+    border-radius: 20px;
+
+    font-size: 8px;
+    font-weight: 550;
+}
+
+
+/* =========================================
+   DECORATIVE DASHBOARD LINES
+========================================= */
+
+.login-page .art-placeholder {
+    display: grid;
+    gap: 6px;
+
+    padding: 10px 6px;
+}
+
+.login-page .art-placeholder i {
+    display: block;
+
+    width: 90%;
+    height: 5px;
+
+    border-radius: 10px;
+
+    background: #d4e7db;
+}
+
+.login-page .art-placeholder i:nth-child(2) {
+    width: 70%;
+}
+
+.login-page .art-placeholder i:nth-child(3) {
+    width: 50%;
+}
+
+
+/* =========================================
+   APPLICATION PROGRESS CARD
+========================================= */
+
+.login-page .art-progress-card {
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 57%;
+
+    padding: 3%;
+
+    background: #fffefa;
+
+    border: 1px solid #e2ecdf;
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 20px #21563a26,
+        0 3px 6px #21563a0d;
+
+    transform: rotate(5deg);
+
+    z-index: 3;
+}
+
+.login-page .art-card-heading {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: #102d38;
+
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.login-page .art-user-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 20px;
+    height: 20px;
+
+    flex: none;
+
+    color: #087263;
+    background: #e2efdf;
+
+    border-radius: 50%;
+}
+
+.login-page .art-user-icon .ico {
+    width: 13px;
+    height: 13px;
+}
+
+.login-page .art-progress-steps {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 3px;
+
+    margin-top: 10px;
+}
+
+.login-page .art-progress-steps::before {
+    content: "";
+
+    position: absolute;
+
+    top: 8px;
+    left: 12%;
+    right: 12%;
+
+    height: 2px;
+
+    background: linear-gradient(
+        to right,
+        #087263 0%,
+        #559c48 70%,
+        #d7e1d8 70%
+    );
+
+    border-radius: 10px;
+}
+
+.login-page .art-step {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+
+    text-align: center;
+}
+
+.login-page .art-step-dot {
+    width: 18px;
+    height: 18px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fffefa;
+
+    border: 2px solid #cbd9cf;
+    border-radius: 50%;
+
+    color: #ffffff;
+}
+
+.login-page .art-step-dot .ico {
+    width: 10px;
+    height: 10px;
+}
+
+.login-page .art-step.completed .art-step-dot {
+    background: #087263;
+    border-color: #087263;
+}
+
+.login-page .art-step.shortlisted .art-step-dot {
+    background: #559c48;
+    border-color: #559c48;
+}
+
+.login-page .art-step small {
+    font-size: 7px;
+    line-height: 1.3;
+
+    color: #40534f;
+}
+
+
+/* =========================================
+   AI PROPOSAL CARD
+========================================= */
+
+.login-page .art-proposal-card {
+    position: absolute;
+
+    right: -1%;
+    bottom: 18%;
+
+    width: 35%;
+
+    padding: 3%;
+
+    background: #fffefa;
+
+    border: 1px solid #e0ebdf;
+    border-radius: 12px;
+
+    box-shadow:
+        0 10px 20px #245c3926,
+        0 2px 5px #245c3910;
+
+    transform: rotate(-4deg);
+
+    z-index: 4;
+}
+
+.login-page .art-ai-icon {
+    color: #087263;
+    flex: none;
+}
+
+.login-page .art-ai-icon .ico,
+.login-page .art-ai-icon.ico {
+    width: 20px;
+    height: 20px;
+}
+
+.login-page .art-proposal-lines {
+    display: grid;
+
+    gap: 5px;
+
+    margin-top: 8px;
+}
+
+.login-page .art-proposal-lines i {
+    display: block;
+
+    width: 100%;
+    height: 5px;
+
+    border-radius: 10px;
+
+    background: #d5e3da;
+}
+
+.login-page .art-proposal-lines i:first-child {
+    width: 78%;
+    margin-left: auto;
+}
+
+.login-page .art-proposal-lines i:last-child {
+    width: 70%;
+}
+
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.login-page .login-main {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 64px 30px 30px;
+
+    background: radial-gradient(
+        ellipse at center,
+        #fffefa,
+        #f8f8f0 85%
+    );
+}
+
+
+/* =========================================
+   BACK TO HOME
+========================================= */
+
+.login-page .login-back {
+    position: absolute;
+
+    top: 24px;
+    right: 32px;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    color: #00584e;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    transition: color 0.2s ease;
+}
+
+.login-page .login-back-arrow {
+    display: inline-flex;
+
+    transform: rotate(180deg);
+}
+
+.login-page .login-back:hover {
+    color: #348345;
+}
+
+
+/* =========================================
+   LOGIN CARD
+========================================= */
+
+.login-page .login-card {
+    width: 100%;
+    max-width: 460px;
+
+    padding: 32px;
+
+    background: #fffefa;
+
+    border: 1px solid #e9ede5;
+    border-radius: 22px;
+
+    box-shadow:
+        0 14px 40px #173f3010,
+        0 4px 12px #173f3008;
+}
+
+.login-page .login-card h1 {
+    margin: 0 0 8px;
+
+    color: #102d38;
+
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 650;
+
+    line-height: 1.12;
+    letter-spacing: -0.035em;
+}
+
+.login-page .login-card .login-subtitle {
+    margin: 0 0 24px;
+
+    color: #59665f;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   LOGIN FORM
+========================================= */
+
+.login-page .login-card .field {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+
     margin-bottom: 18px;
-  }
+}
+
+.login-page .login-card .field > label {
+    color: #102d38;
+
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.login-page .login-card .input-group {
+    position: relative;
+
+    width: 100%;
+}
+
+.login-page .login-card .input {
+    width: 100%;
+    min-width: 0;
+
+    height: 44px;
+
+    padding: 0 14px 0 40px;
+
+    background: #ffffff;
+    color: #102d38;
+
+    border: 1px solid #c9d4cf;
+    border-radius: 9px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.login-page .login-card .input::placeholder {
+    color: #858f8b;
+}
+
+.login-page .login-card .input:hover {
+    border-color: #8cae9d;
+}
+
+.login-page .login-card .input:focus {
+    outline: none;
+
+    border-color: #00584e;
+
+    box-shadow: 0 0 0 3px #00584e12;
+}
+
+.login-page .login-input-icon,
+.login-page .login-card .input-icon {
+    position: absolute;
+
+    top: 50%;
+    left: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #40534f;
+
+    transform: translateY(-50%);
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+.login-page .login-input-icon .ico,
+.login-page .login-card .input-icon .ico {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* =========================================
+   PASSWORD VISIBILITY
+========================================= */
+
+.login-page .login-card .has-reveal .input {
+    padding-right: 44px;
+}
+
+.login-page .login-card .reveal {
+    position: absolute;
+
+    right: 5px;
+    top: 50%;
+
+    width: 34px;
+    height: 34px;
+
+    padding: 0;
+
+    color: #40534f;
+
+    background: transparent;
+    border-radius: 7px;
+
+    transform: translateY(-50%);
+}
+
+.login-page .login-card .reveal:hover {
+    background: #edf3eb;
+    color: #00584e;
+}
+
+
+/* =========================================
+   SIGN IN BUTTON
+========================================= */
+
+.login-page .login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    width: 100%;
+    height: 46px;
+
+    margin-top: 5px;
+
+    background: #00584e;
+    color: #ffffff;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 10px #00584e12;
+
+    transition:
+        background 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.login-page .login-submit:hover:not(:disabled) {
+    background: #00463e;
+
+    box-shadow: 0 6px 16px #00584e25;
+
+    transform: translateY(-1px);
+}
+
+.login-page .login-submit:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.login-page .login-submit:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   DIVIDER & REGISTER LINKS
+========================================= */
+
+.login-page .login-divider {
+    width: 100%;
+    height: 1px;
+
+    margin: 22px 0 17px;
+
+    background: #dce5dc;
+}
+
+.login-page .login-links {
+    margin: 0;
+
+    text-align: center;
+
+    color: #59665f;
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.login-page .login-links a {
+    color: #00584e;
+    font-weight: 700;
+}
+
+.login-page .login-links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+
+/* =========================================
+   VALIDATION & ERROR MESSAGES
+========================================= */
+
+.login-page .login-card .field.has-error .input {
+    border-color: var(--danger);
+
+    box-shadow: 0 0 0 3px #b3382c15;
+}
+
+.login-page .login-card .field-error {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.login-page .login-card .form-alert {
+    border-radius: 8px;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SHORT DESKTOP SCREENS
+   Suitable for laptop displays
+========================================= */
+
+@media (min-width: 901px) and (max-height: 720px) {
+
+    .login-page .auth-aside {
+        padding-block: 22px;
+        gap: 18px;
+    }
+
+    .login-page .login-brand {
+        font-size: 26px;
+    }
+
+    .login-page .login-copy h2 {
+        font-size: 34px;
+        margin-bottom: 17px;
+    }
+
+    .login-page .login-tagline {
+        font-size: 15px;
+        margin-bottom: 12px;
+    }
+
+    .login-page .login-benefits {
+        gap: 8px;
+    }
+
+    .login-page .login-art {
+        width: min(100%, 360px);
+    }
+
+    .login-page .login-main {
+        padding-top: 55px;
+        padding-bottom: 24px;
+    }
+
+    .login-page .login-card {
+        max-width: 440px;
+        padding: 28px;
+    }
+
+    .login-page .login-card h1 {
+        font-size: 32px;
+    }
+
+    .login-page .login-card .login-subtitle {
+        margin-bottom: 20px;
+    }
+
+    .login-page .login-card .field {
+        margin-bottom: 16px;
+    }
+
+    .login-page .login-divider {
+        margin: 18px 0 14px;
+    }
+
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 901px) and (max-width: 1100px) {
+
+    .login-page .auth-aside {
+        padding-inline: 26px;
+    }
+
+    .login-page .login-copy h2 {
+        font-size: 32px;
+    }
+
+    .login-page .login-benefits li {
+        font-size: 12px;
+    }
+
+    .login-page .login-art {
+        width: min(100%, 340px);
+    }
+
+    .login-page .login-main {
+        padding-inline: 22px;
+    }
+
+    .login-page .login-card {
+        padding: 26px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE & TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .login-page .auth-login {
+        grid-template-columns: 1fr;
+    }
+
+    .login-page .auth-aside {
+        display: flex;
+
+        padding: 24px;
+
+        gap: 18px;
+    }
+
+    .login-page .login-brand {
+        font-size: 26px;
+    }
+
+    .login-page .login-copy h2 {
+        max-width: 24ch;
+
+        font-size: clamp(26px, 5vw, 34px);
+
+        margin-bottom: 16px;
+    }
+
+    .login-page .login-tagline {
+        margin-bottom: 0;
+
+        font-size: 14px;
+    }
+
+    .login-page .login-benefits {
+        display: none;
+    }
+
+    .login-page .login-art {
+        display: none;
+    }
+
+    .login-page .login-main {
+        padding: 60px 20px 30px;
+
+        align-items: flex-start;
+    }
+
+    .login-page .login-back {
+        top: 20px;
+        right: 24px;
+
+        font-size: 13px;
+    }
+
+    .login-page .login-card {
+        max-width: 440px;
+
+        padding: 28px;
+
+        border-radius: 20px;
+    }
+
+    .login-page .login-card h1 {
+        font-size: 32px;
+    }
+
+    .login-page .login-card .login-subtitle {
+        font-size: 14px;
+        margin-bottom: 22px;
+    }
+
+    .login-page .login-card .field {
+        margin-bottom: 18px;
+    }
+
+    .login-page .login-card .input {
+        height: 46px;
+        font-size: 16px;
+    }
+
+    .login-page .login-submit {
+        height: 46px;
+        font-size: 15px;
+    }
+
+    .login-page .login-divider {
+        margin: 20px 0 16px;
+    }
+
+    .login-page .login-links {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+
+    .login-page .auth-aside {
+        padding: 20px 18px;
+    }
+
+    .login-page .login-main {
+        padding-inline: 12px;
+    }
+
+    .login-page .login-card {
+        padding: 24px 18px;
+    }
+
+    .login-page .login-card h1 {
+        font-size: 28px;
+    }
+
+}
+
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
 }

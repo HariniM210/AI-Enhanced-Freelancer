@@ -1,62 +1,524 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sign in · Craftline</title>
-  <meta name="description" content="Craftline — an AI-enhanced freelance marketplace.">
-  <meta name="theme-color" content="#13202f">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/layout.css">
-  <link rel="stylesheet" href="css/login.css">
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Sign in · Skillora</title>
+
+    <meta name="description"
+          content="Skillora — an AI-enhanced freelance marketplace.">
+
+    <meta name="theme-color" content="#00584e">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="assets/favicon.svg">
+
+    <!-- Shared Stylesheets -->
+
+    <link rel="stylesheet" href="css/base.css">
+
+    <link rel="stylesheet" href="css/components.css">
+
+    <link rel="stylesheet" href="css/layout.css">
+
+    <link rel="stylesheet" href="css/skillora.css">
+
+    <!-- Login Page Stylesheet -->
+
+    <link rel="stylesheet" href="css/login.css">
+
 </head>
-<body data-access="guest" data-title="Sign in" class="">
-<main id="main" class="auth auth-login">
-  <aside class="auth-aside">
-    <a class="brand" href="index.html"><span class="brand-mark" data-icon="layers-2" data-size="16"></span>Craftline</a>
-    <div class="auth-aside-body">
-      <h2>Welcome back to your workspace.</h2>
-      <ul>
-        <li data-icon="check" data-size="18"><span>Pick up applications and hiring where you left off</span></li>
-        <li data-icon="check" data-size="18"><span>Review match predictions for new applicants</span></li>
-        <li data-icon="check" data-size="18"><span>Draft proposals and profile summaries with AI</span></li>
-      </ul>
-    </div>
-    <p class="quote">The best part is not guessing whether a project is worth applying to.<small>Early user feedback</small></p>
-  </aside>
-  <div class="auth-main">
-    <div class="auth-card">
-      <h1>Sign in</h1>
-      <p>Use the email and password you registered with.</p>
-      <form id="loginForm" novalidate>
-        <div class="field">
-          <label for="email">Email</label>
-          <div class="input-group">
-            <span class="input-icon" data-icon="mail" data-size="18" aria-hidden="true"></span>
-            <input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com">
-          </div>
+
+<body class="login-page"
+      data-access="guest"
+      data-title="Sign in">
+
+    <main id="main" class="auth auth-login">
+
+        <!-- =================================
+             LEFT PANEL
+        ================================== -->
+
+        <aside class="auth-aside">
+
+            <!-- Decorative Background -->
+
+            <div class="login-background"
+                 aria-hidden="true">
+
+                <div class="login-wave wave-one"></div>
+
+                <div class="login-wave wave-two"></div>
+
+                <div class="login-wave wave-three"></div>
+
+            </div>
+
+            <!-- Brand -->
+
+            <a class="brand login-brand"
+               href="index.html">
+
+                <span class="brand-mark"></span>
+
+                Skillora
+
+            </a>
+
+            <!-- Welcome Content -->
+
+            <div class="auth-aside-body login-copy">
+
+                <h2>
+                    Welcome back to
+                    your <span>workspace.</span>
+                </h2>
+
+                <p class="login-tagline">
+                    Your next opportunity is waiting.
+                </p>
+
+                <ul class="login-benefits">
+
+                    <li>
+
+                        <span class="login-check"
+                              data-icon="check"
+                              data-size="16">
+                        </span>
+
+                        <span>
+                            Pick up applications and hiring
+                            where you left off
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span class="login-check"
+                              data-icon="check"
+                              data-size="16">
+                        </span>
+
+                        <span>
+                            Review match predictions for
+                            new applicants
+                        </span>
+
+                    </li>
+
+                    <li>
+
+                        <span class="login-check"
+                              data-icon="check"
+                              data-size="16">
+                        </span>
+
+                        <span>
+                            Draft proposals and profile
+                            summaries with AI
+                        </span>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <!-- =================================
+                 WORKSPACE ILLUSTRATION
+            ================================== -->
+
+            <div class="login-art" aria-hidden="true">
+
+                <div class="art-glow"></div>
+
+                <div class="art-rays">
+                    <i></i>
+                    <i></i>
+                    <i></i>
+                </div>
+
+                <!-- Dashboard Background -->
+
+                <div class="art-board-back"></div>
+
+                <!-- Main Dashboard -->
+
+                <div class="art-board">
+
+                    <div class="art-brand">
+
+                        <span class="brand-mark"></span>
+
+                        <strong>Skillora</strong>
+
+                    </div>
+
+                    <div class="art-dashboard">
+
+                        <!-- Dashboard Sidebar -->
+
+                        <div class="art-sidebar">
+
+                            <span
+                                data-icon="layout-dashboard"
+                                data-size="24">
+                            </span>
+
+                            <span
+                                data-icon="briefcase"
+                                data-size="24">
+                            </span>
+
+                            <span
+                                data-icon="chart-column"
+                                data-size="24">
+                            </span>
+
+                            <span
+                                data-icon="user"
+                                data-size="24">
+                            </span>
+
+                        </div>
+
+                        <!-- Project Match Card -->
+
+                        <div class="art-dashboard-content">
+
+                            <div class="art-match-card">
+
+                                <div class="art-match-header">
+
+                                    <div class="art-match-title">
+
+                                        <span
+                                            data-icon="target"
+                                            data-size="28">
+                                        </span>
+
+                                        <strong>Project Match</strong>
+
+                                    </div>
+
+                                    <span class="art-match-badge">
+
+                                        <span
+                                            data-icon="check"
+                                            data-size="14">
+                                        </span>
+
+                                        Strong Match
+
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    Web Application Development
+                                </h3>
+
+                                <div class="art-skills">
+
+                                    <span>React</span>
+
+                                    <span>Python</span>
+
+                                    <span>MongoDB</span>
+
+                                </div>
+
+                            </div>
+
+                            <!-- Decorative Dashboard Lines -->
+
+                            <div class="art-placeholder">
+
+                                <i></i>
+
+                                <i></i>
+
+                                <i></i>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Application Progress Card -->
+
+                <div class="art-progress-card">
+
+                    <div class="art-card-heading">
+
+                        <span class="art-user-icon"
+                              data-icon="user"
+                              data-size="20">
+                        </span>
+
+                        <strong>Application Progress</strong>
+
+                    </div>
+
+                    <div class="art-progress-steps">
+
+                        <div class="art-step completed">
+
+                            <span class="art-step-dot">
+
+                                <span data-icon="check"
+                                      data-size="13">
+                                </span>
+
+                            </span>
+
+                            <small>Applied</small>
+
+                        </div>
+
+                        <div class="art-step completed">
+
+                            <span class="art-step-dot">
+
+                                <span data-icon="check"
+                                      data-size="13">
+                                </span>
+
+                            </span>
+
+                            <small>Under Review</small>
+
+                        </div>
+
+                        <div class="art-step shortlisted">
+
+                            <span class="art-step-dot">
+
+                                <span data-icon="check"
+                                      data-size="13">
+                                </span>
+
+                            </span>
+
+                            <small>Shortlisted</small>
+
+                        </div>
+
+                        <div class="art-step">
+
+                            <span class="art-step-dot"></span>
+
+                            <small>Hired</small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- AI Proposal Card -->
+
+                <div class="art-proposal-card">
+
+                    <div class="art-card-heading">
+
+                        <span class="art-ai-icon"
+                              data-icon="wand-sparkles"
+                              data-size="30">
+                        </span>
+
+                        <strong>AI Proposal</strong>
+
+                    </div>
+
+                    <div class="art-proposal-lines">
+
+                        <i></i>
+
+                        <i></i>
+
+                        <i></i>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- =================================
+             RIGHT PANEL
+        ================================== -->
+
+        <div class="auth-main login-main">
+
+            <!-- Back to Home -->
+
+            <a class="login-back" href="index.html">
+
+                <span class="login-back-arrow"
+                      data-icon="arrow-right"
+                      data-size="20"
+                      aria-hidden="true">
+                </span>
+
+                Back to Home
+
+            </a>
+
+            <!-- Login Card -->
+
+            <div class="auth-card login-card">
+
+                <h1>Welcome back</h1>
+
+                <p class="login-subtitle">
+                    Sign in to continue to Skillora.
+                </p>
+
+                <!-- Login Form -->
+
+                <form id="loginForm" novalidate>
+
+                    <!-- Email -->
+
+                    <div class="field">
+
+                        <label for="email">Email</label>
+
+                        <div class="input-group">
+
+                            <span
+                                class="input-icon login-input-icon"
+                                data-icon="mail"
+                                data-size="22"
+                                aria-hidden="true">
+                            </span>
+
+                            <input
+                                class="input"
+                                id="email"
+                                name="email"
+                                type="email"
+                                autocomplete="email"
+                                placeholder="you@company.com"
+                                required>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Password -->
+
+                    <div class="field">
+
+                        <label for="password">Password</label>
+
+                        <div class="input-group has-reveal">
+
+                            <span
+                                class="input-icon login-input-icon"
+                                data-icon="lock"
+                                data-size="22"
+                                aria-hidden="true">
+                            </span>
+
+                            <input
+                                class="input"
+                                id="password"
+                                name="password"
+                                type="password"
+                                autocomplete="current-password"
+                                placeholder="Your password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="btn btn-ghost btn-icon btn-sm reveal"
+                                data-reveal="password"
+                                aria-label="Show password"
+                                data-icon="eye"
+                                data-size="22">
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Sign In Button -->
+
+                    <button
+                        class="btn btn-primary btn-block btn-lg login-submit"
+                        type="submit">
+
+                        Sign in
+
+                        <span
+                            data-icon="arrow-right"
+                            data-size="24"
+                            aria-hidden="true">
+                        </span>
+
+                    </button>
+
+                </form>
+
+                <!-- Divider -->
+
+                <div class="login-divider"></div>
+
+                <!-- Registration Links -->
+
+                <div class="auth-links login-links">
+
+                    New to Skillora? Join as a
+
+                    <a href="register.html?role=freelancer">
+                        freelancer
+                    </a>
+
+                    or
+
+                    <a href="register.html?role=client">
+                        hire talent.
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
-        <div class="field">
-          <label for="password">Password</label>
-          <div class="input-group has-reveal">
-            <span class="input-icon" data-icon="lock" data-size="18" aria-hidden="true"></span>
-            <input class="input" id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password">
-            <button type="button" class="btn btn-ghost btn-icon btn-sm reveal" data-reveal="password" aria-label="Show password" data-icon="eye" data-size="18"></button>
-          </div>
-        </div>
-        <button class="btn btn-primary btn-block btn-lg" type="submit">Sign in</button>
-      </form>
-      <div class="auth-links">New to Craftline? <a href="register.html?role=freelancer">Join as a freelancer</a> or <a href="register.html?role=client">hire talent</a>.</div>
-      <div class="auth-links"><a href="index.html">&larr; Back to home</a></div>
-    </div>
-  </div>
-</main>
-  <script src="js/config.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js?v=2"></script>
-  <script src="js/boot.js" data-scripts="auth.js"></script>
+
+    </main>
+
+    <!-- =================================
+         EXISTING JAVASCRIPT FILES
+    ================================== -->
+
+    <script src="js/config.js"></script>
+
+    <script src="js/icons.js"></script>
+
+    <script src="js/api.js"></script>
+
+    <script src="js/ui.js?v=2"></script>
+
+    <script src="js/boot.js"
+            data-scripts="auth.js">
+    </script>
+
 </body>
+
 </html>

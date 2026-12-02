@@ -366,7 +366,7 @@
     var f = location.pathname.split("/").pop() || "index.html";
     return f === "projects.html" && qs("mine") ? "projects.html?mine=1" : f;
   }
-  function brand(href) { return '<a class="brand" href="' + (href || "index.html") + '"><span class="brand-mark">' + icon("layers-2", 16) + "</span>" + CFG.APP_NAME + "</a>"; }
+  function brand(href) { return '<a class="brand" href="' + (href || "index.html") + '"><span class="brand-mark">' + "</span>" + CFG.APP_NAME + "</a>"; }
 
   function apiSettings() {
     var m = modal({
@@ -407,8 +407,8 @@
     var main = document.getElementById("main");
     var nav = document.createElement("header"); nav.className = "pubnav";
     nav.innerHTML = '<div class="wrap">' + brand("index.html") +
-      '<nav class="links" id="pubLinks" aria-label="Primary"><a href="projects.html">Browse projects</a><a href="index.html#how">How it works</a><a href="index.html#ai">AI matching</a><a href="index.html#stories">Stories</a></nav>' +
-      '<div class="cta">' + (user ? '<a class="btn btn-primary btn-sm" href="' + Auth.home(user.role) + '">Go to dashboard</a>' : '<a class="btn btn-ghost btn-sm" href="login.html">Sign in</a><a class="btn btn-primary btn-sm" href="register.html">Get started</a>') +
+      '<nav class="links" id="pubLinks" aria-label="Primary"><a href="index.html">Home</a><a href="projects.html">Find Projects</a><a href="register.html?role=client">Find Talent</a><a href="index.html#how">How It Works</a><a href="index.html#ai">About</a></nav>' +
+      '<div class="cta">' + (user ? '<a class="btn btn-primary btn-sm" href="' + Auth.home(user.role) + '">Go to dashboard</a>' : '<a class="btn btn-secondary btn-sm" href="login.html">Login</a><a class="btn btn-primary btn-sm" href="register.html">Get started</a>') +
       '<button class="btn btn-ghost btn-icon burger" aria-label="Menu" aria-controls="pubLinks">' + icon("menu", 22) + "</button></div></div>";
     document.body.insertBefore(nav, document.body.firstChild);
     nav.querySelector(".burger").addEventListener("click", function () { nav.querySelector("#pubLinks").classList.toggle("open"); });

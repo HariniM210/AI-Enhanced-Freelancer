@@ -3,41 +3,419 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Create your account · Craftline</title>
-  <meta name="description" content="Craftline — an AI-enhanced freelance marketplace.">
-  <meta name="theme-color" content="#13202f">
+  <title>Create your account · Skillora</title>
+
+  <meta name="description"
+        content="Skillora — an AI-enhanced freelance marketplace.">
+  <meta name="theme-color" content="#00565b">
+
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/skillora.css">
+  <link rel="stylesheet" href="css/register.css">
 </head>
-<body data-access="guest" data-title="Create your account" class="">
+
+<body class="register-page"
+      data-access="guest"
+      data-title="Create your account">
+
 <main id="main" class="auth">
+
+  <!-- LEFT PANEL -->
   <aside class="auth-aside">
-    <a class="brand" href="index.html"><span class="brand-mark" data-icon="layers-2" data-size="16"></span>Craftline</a>
-    <div><h2 id="asideTitle"></h2><ul id="asideList"></ul></div>
-    <p class="quote">Clear briefs, clear fit, clear next steps.<small>What Craftline is built around</small></p>
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark"></span>
+      Skillora
+    </a>
+
+    <div class="reg-copy">
+      <h2 id="asideTitle"></h2>
+      <ul id="asideList"></ul>
+    </div>
+
+    <!-- AI ILLUSTRATION -->
+    <div class="reg-art" aria-hidden="true">
+
+      <div class="reg-float float-ai">
+        <span data-icon="sparkles" data-size="25"></span>
+        AI Proposal Generator
+      </div>
+
+      <div class="reg-float float-profile">
+        <span data-icon="file-text" data-size="25"></span>
+        AI Profile Summary
+      </div>
+
+      <div class="reg-laptop">
+
+        <div class="reg-screen">
+
+          <div class="reg-screen-nav">
+            <span data-icon="layers" data-size="23"></span>
+            <span data-icon="layout-dashboard"></span>
+            <span data-icon="briefcase"></span>
+            <span data-icon="user"></span>
+          </div>
+
+          <div class="reg-screen-content">
+
+            <b>Skillora</b>
+
+            <div class="reg-match">
+
+              <span class="reg-match-label" data-icon="check">
+                Strong Match
+              </span>
+
+              <h3 data-icon="target">Project Match</h3>
+
+              <p>Web Application Development</p>
+
+              <div class="reg-chips">
+                <span>React</span>
+                <span>Python</span>
+                <span>MongoDB</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="reg-keyboard"></div>
+
+      </div>
+
+      <div class="reg-float float-proposal">
+        <b data-icon="pen-line">Generated Proposal</b>
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+
+      <div class="reg-float float-skills">
+
+        <b data-icon="layers">Your Skills</b>
+
+        <div class="reg-chips">
+          <span>React</span>
+          <span>Python</span>
+          <span>MongoDB</span>
+        </div>
+
+      </div>
+
+    </div>
+
   </aside>
-  <div class="auth-main"><div class="auth-card">
-    <div class="segmented" id="roleSwitch" role="group" aria-label="Account type" style="margin-bottom:24px"><button type="button" data-role="freelancer" aria-pressed="true" data-icon="user">I'm a freelancer</button><button type="button" data-role="client" aria-pressed="false" data-icon="building-2">I'm hiring</button></div>
-    <h1 id="regHeading"></h1><p id="regSub"></p>
-    <form id="registerForm" novalidate>
-      <div class="field"><label for="name">Full name</label><input class="input" id="name" name="name" autocomplete="name" placeholder="Aarav Sharma"></div>
-      <div class="field"><label for="email">Email</label><input class="input" id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com"></div>
-      <div data-for="freelancer"><div class="form-row"><div class="field"><label for="headline">Professional title</label><input class="input" id="headline" name="headline" placeholder="Full-stack developer"></div><div class="field"><label for="years_experience">Years of experience</label><input class="input num" id="years_experience" name="years_experience" type="number" min="0" max="60" placeholder="3"></div></div></div>
-      <div data-for="client" hidden><div class="field"><label for="company_name">Company or organisation</label><input class="input" id="company_name" name="company_name" autocomplete="organization" placeholder="Northwind Logistics"></div></div>
-      <div class="form-row"><div class="field"><label for="password">Password</label><div class="input-group"><input class="input" style="padding-left:12px" id="password" name="password" type="password" autocomplete="new-password" placeholder="8+ characters"><button type="button" class="btn btn-ghost btn-icon btn-sm reveal" data-reveal="password" aria-label="Show password" data-icon="eye" data-size="18"></button></div><span class="hint">Letters and numbers, 8+ characters.</span></div>
-        <div class="field"><label for="confirm">Confirm password</label><input class="input" id="confirm" name="confirm" type="password" autocomplete="new-password"></div></div>
-      <div class="field"><label class="check"><input type="checkbox" name="terms"><span>I agree to use Craftline responsibly and understand AI-generated content should be reviewed before use.</span></label></div>
-      <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
-    </form>
-    <div class="auth-links">Already have an account? <a href="login.html">Sign in</a></div>
-  </div></div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-main">
+
+    <div class="auth-card">
+
+      <div class="reg-top">
+
+        <div class="segmented"
+             id="roleSwitch"
+             role="group"
+             aria-label="Account type">
+
+          <button type="button"
+                  data-role="freelancer"
+                  aria-pressed="true"
+                  data-icon="user">
+            I'm a freelancer
+          </button>
+
+          <button type="button"
+                  data-role="client"
+                  aria-pressed="false"
+                  data-icon="building-2">
+            I'm hiring
+          </button>
+
+        </div>
+
+        <a class="reg-back" href="index.html">
+          ← Back to Home
+        </a>
+
+      </div>
+
+      <h1 id="regHeading"></h1>
+      <p id="regSub"></p>
+
+      <!-- REGISTRATION FORM -->
+      <form id="registerForm" novalidate>
+
+        <!-- FULL NAME -->
+        <div class="field">
+
+          <label for="name">Full name</label>
+
+          <div class="input-group">
+
+            <span class="reg-input-icon"
+                  data-icon="user"
+                  aria-hidden="true"></span>
+
+            <input class="input"
+                   id="name"
+                   name="name"
+                   autocomplete="name"
+                   placeholder="Aarav Sharma">
+
+          </div>
+
+        </div>
+
+        <!-- EMAIL -->
+        <div class="field">
+
+          <label for="email">Email</label>
+
+          <div class="input-group">
+
+            <span class="reg-input-icon"
+                  data-icon="mail"
+                  aria-hidden="true"></span>
+
+            <input class="input"
+                   id="email"
+                   name="email"
+                   type="email"
+                   autocomplete="email"
+                   placeholder="you@company.com">
+
+          </div>
+
+        </div>
+
+        <!-- FREELANCER FIELDS -->
+        <div data-for="freelancer">
+
+          <div class="form-row">
+
+            <div class="field">
+
+              <label for="headline">
+                Professional title
+              </label>
+
+              <div class="input-group">
+
+                <span class="reg-input-icon"
+                      data-icon="briefcase"
+                      aria-hidden="true"></span>
+
+                <input class="input"
+                       id="headline"
+                       name="headline"
+                       placeholder="Full-stack developer">
+
+              </div>
+
+            </div>
+
+            <div class="field">
+
+              <label for="years_experience">
+                Years of experience
+              </label>
+
+              <div class="input-group">
+
+                <span class="reg-input-icon"
+                      data-icon="chart-column"
+                      aria-hidden="true"></span>
+
+                <input class="input num"
+                       id="years_experience"
+                       name="years_experience"
+                       type="number"
+                       min="0"
+                       max="60"
+                       placeholder="3">
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- CLIENT FIELDS -->
+        <div data-for="client" hidden>
+
+          <div class="field">
+
+            <label for="company_name">
+              Company or organisation
+            </label>
+
+            <div class="input-group">
+
+              <span class="reg-input-icon"
+                    data-icon="building-2"
+                    aria-hidden="true"></span>
+
+              <input class="input"
+                     id="company_name"
+                     name="company_name"
+                     autocomplete="organization"
+                     placeholder="Northwind Logistics">
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- PASSWORD FIELDS -->
+        <div class="form-row">
+
+          <div class="field">
+
+            <label for="password">Password</label>
+
+            <div class="input-group">
+
+              <span class="reg-input-icon"
+                    data-icon="lock"
+                    aria-hidden="true"></span>
+
+              <input class="input reg-secret"
+                     id="password"
+                     name="password"
+                     type="password"
+                     autocomplete="new-password"
+                     placeholder="8+ characters">
+
+              <button type="button"
+                      class="btn btn-ghost btn-icon btn-sm reveal"
+                      data-reveal="password"
+                      aria-label="Show password"
+                      data-icon="eye"
+                      data-size="18">
+              </button>
+
+            </div>
+
+            <span class="hint">
+              Letters and numbers, 8+ characters.
+            </span>
+
+          </div>
+
+          <div class="field">
+
+            <label for="confirm">Confirm password</label>
+
+            <div class="input-group">
+
+              <span class="reg-input-icon"
+                    data-icon="lock"
+                    aria-hidden="true"></span>
+
+              <input class="input reg-secret"
+                     id="confirm"
+                     name="confirm"
+                     type="password"
+                     autocomplete="new-password"
+                     placeholder="Re-enter password">
+
+              <button type="button"
+                      class="btn btn-ghost btn-icon btn-sm reveal"
+                      data-reveal="confirm"
+                      aria-label="Show confirm password"
+                      data-icon="eye"
+                      data-size="18">
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- TERMS -->
+        <div class="field">
+
+          <label class="check">
+
+            <input type="checkbox" name="terms">
+
+            <span>
+              I agree to use Skillora responsibly and understand
+              AI-generated content should be reviewed before use.
+            </span>
+
+          </label>
+
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+        <button class="btn btn-primary btn-block btn-lg"
+                type="submit">
+
+          Create account
+          <span aria-hidden="true"> →</span>
+
+        </button>
+
+      </form>
+
+      <div class="auth-links">
+        Already have an account?
+        <a href="login.html">Log in</a>
+      </div>
+
+    </div>
+
+  </div>
+
 </main>
-  <script src="js/config.js"></script>
-  <script src="js/icons.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/ui.js?v=2"></script>
-  <script src="js/boot.js" data-scripts="auth.js"></script>
+
+<!-- FOOTER -->
+<footer class="reg-footer">
+
+  <a class="brand" href="index.html">
+    <span class="brand-mark"></span>
+    Skillora
+  </a>
+
+  <span>AI-Powered Freelance Marketplace</span>
+
+  <div>
+
+    <span data-icon="target">
+      Intelligent matching
+    </span>
+
+    <span data-icon="zap">
+      AI-powered tools
+    </span>
+
+    <span data-icon="users">
+      Talent &amp; projects
+    </span>
+
+  </div>
+
+</footer>
+
+<!-- EXISTING JAVASCRIPT FILES -->
+<script src="js/config.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js?v=2"></script>
+<script src="js/boot.js" data-scripts="auth.js"></script>
+
 </body>
 </html>

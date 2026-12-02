@@ -1,4 +1,4 @@
-# Craftline — Frontend
+# Skillora — Frontend
 Frontend for the **AI-Enhanced Freelancer Works Platform**. Plain HTML5, CSS3 and vanilla JavaScript — no frameworks, no build step.
 The backend (FastAPI + MongoDB Atlas + ML + LLM) is developed separately; this app only talks to it through `js/api.js`.
 

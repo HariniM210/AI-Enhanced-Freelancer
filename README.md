@@ -1,4 +1,4 @@
-# CraftLine AI — Phase 6
+# Skillora — Phase 6
 
 ## MongoDB Atlas connection
 

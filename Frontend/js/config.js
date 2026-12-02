@@ -8,7 +8,7 @@
   var stored = null;
   try { stored = localStorage.getItem("craftline.apiBase"); } catch (e) { /* storage blocked */ }
   window.APP_CONFIG = Object.freeze({
-    APP_NAME: "Craftline",
+    APP_NAME: "Skillora",
     API_BASE_URL: (stored || window.__API_BASE_URL__ || "https://craftline-backend.onrender.com").replace(/\/+$/, ""),
     REQUEST_TIMEOUT_MS: 20000,
     AI_TIMEOUT_MS: 90000,

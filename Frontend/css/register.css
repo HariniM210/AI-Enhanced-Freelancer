@@ -1,0 +1,607 @@
+/* =========================================
+   SKILLORA - REGISTRATION PAGE
+   Registration-specific styling
+========================================= */
+
+.register-page {
+    background: #f7f7f0;
+    color: #102d38;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.register-page .auth {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    min-height: calc(100svh - 52px);
+    width: 100%;
+    align-items: stretch;
+    background: #f7f7f0;
+}
+
+/* =========================================
+   LEFT PANEL
+========================================= */
+
+.register-page .auth-aside {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0;
+    min-width: 0;
+    padding: 24px clamp(24px, 3.5vw, 58px) 18px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 80%,
+            #c4ddc2 0,
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #faf9f1,
+            #e3eddf
+        );
+
+    color: #102d38;
+    isolation: isolate;
+}
+
+/* BRAND */
+
+.register-page .auth-aside .brand {
+    color: #102d38;
+    font: 750 29px/1 var(--font-body);
+    align-self: flex-start;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.register-page .auth-aside .brand-mark {
+    background-color: transparent !important;
+    width: 34px;
+    height: 34px;
+}
+
+/* LEFT SIDE HEADING */
+
+.register-page .reg-copy {
+    position: relative;
+    z-index: 2;
+}
+
+.register-page .auth-aside h2 {
+    color: #103440;
+    font-size: clamp(30px, 3.1vw, 48px);
+    line-height: 1.08;
+    max-width: 100%;
+    letter-spacing: -0.035em;
+    margin: 0;
+}
+
+.register-page .auth-aside h2::after {
+    content: "";
+    display: block;
+    width: 76px;
+    height: 5px;
+    border-top: 3px solid #75a957;
+    border-radius: 50%;
+    margin: 10px 0 0;
+}
+
+/* BENEFITS LIST */
+
+.register-page .auth-aside ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0;
+    gap: 7px;
+    max-width: none;
+}
+
+.register-page .auth-aside li {
+    display: flex;
+    color: #183b38;
+    font-size: 14px;
+    line-height: 1.35;
+    gap: 9px;
+    align-items: flex-start;
+}
+
+.register-page .auth-aside li .ico {
+    background: #63984c;
+    color: white;
+    border-radius: 50%;
+    padding: 3px;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    flex: none;
+}
+
+/* =========================================
+   AI ILLUSTRATION
+========================================= */
+
+.register-page .reg-art {
+    position: relative;
+    width: min(100%, 450px);
+    height: 255px;
+    margin: 12px auto 0;
+    font-size: 11px;
+    flex: none;
+}
+
+/* LAPTOP */
+
+.register-page .reg-laptop {
+    position: absolute;
+    left: 16%;
+    top: 20%;
+    width: 68%;
+    transform: rotate(3deg);
+    filter: drop-shadow(0 18px 15px #234e3930);
+}
+
+.register-page .reg-screen {
+    display: flex;
+    aspect-ratio: 1.65;
+    background: #f9fcf6;
+    border: 7px solid #164b50;
+    border-radius: 16px 16px 6px 6px;
+    overflow: hidden;
+}
+
+.register-page .reg-screen-nav {
+    background: #07574d;
+    color: #e8f6e9;
+    width: 19%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px 3px;
+}
+
+.register-page .reg-screen-content {
+    flex: 1;
+    padding: 8px;
+    min-width: 0;
+}
+
+/* MATCH PREVIEW */
+
+.register-page .reg-match {
+    background: #eef3e7;
+    border: 1px solid #d6e4d3;
+    border-radius: 10px;
+    padding: 7px;
+    margin-top: 4px;
+}
+
+.register-page .reg-match h3 {
+    font: 700 1em var(--font-body);
+    display: flex;
+    gap: 5px;
+    align-items: center;
+    margin: 6px 0;
+}
+
+.register-page .reg-match p {
+    font-size: 0.9em;
+    margin: 6px 0;
+}
+
+.register-page .reg-match-label {
+    display: inline-flex;
+    gap: 4px;
+    align-items: center;
+    background: #4c8d45;
+    color: white;
+    border-radius: 20px;
+    padding: 4px 8px;
+    font-weight: 600;
+}
+
+.register-page .reg-keyboard {
+    height: 17px;
+    background: linear-gradient(#c9d9d7, #91aaa9);
+    width: 115%;
+    margin-left: -7.5%;
+    border-radius: 3px 3px 45% 45%;
+    border-bottom: 5px solid #b7c9c8;
+}
+
+/* =========================================
+   FLOATING AI CARDS
+========================================= */
+
+.register-page .reg-float {
+    position: absolute;
+    background: #fffefa;
+    border: 1px solid #dce8d8;
+    border-radius: 11px;
+    padding: 8px 10px;
+    box-shadow: 0 12px 28px #28533a22;
+    color: #103b36;
+    font-weight: 650;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 2;
+}
+
+.register-page .reg-float .ico {
+    color: #086451;
+    flex: none;
+}
+
+.register-page .float-ai {
+    top: 0;
+    left: 4%;
+}
+
+.register-page .float-profile {
+    top: 10%;
+    right: 0;
+}
+
+.register-page .float-proposal {
+    right: 0;
+    bottom: 8%;
+    width: 45%;
+    display: block;
+    transform: rotate(3deg);
+}
+
+.register-page .float-proposal b,
+.register-page .float-skills b {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.register-page .float-proposal i {
+    display: block;
+    height: 5px;
+    background: #dce5df;
+    border-radius: 4px;
+    margin-top: 7px;
+}
+
+.register-page .float-proposal i:last-child {
+    width: 55%;
+}
+
+.register-page .float-skills {
+    left: 0;
+    bottom: 0;
+    display: block;
+}
+
+.register-page .reg-chips {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.register-page .reg-chips span {
+    background: #dcebd6;
+    border-radius: 20px;
+    padding: 3px 6px;
+    font-size: 0.85em;
+}
+
+/* =========================================
+   RIGHT PANEL
+========================================= */
+
+.register-page .auth-main {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 16px clamp(18px, 2.5vw, 40px);
+    min-width: 0;
+}
+
+.register-page .auth-card {
+    width: 100%;
+    max-width: 650px;
+    background: #fffefa;
+    border: 1px solid #eceee6;
+    border-radius: 22px;
+    padding: 22px 28px;
+    margin: 0;
+    box-shadow: 0 12px 35px #173f3010;
+}
+
+/* =========================================
+   ROLE SWITCH
+========================================= */
+
+.register-page .reg-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.register-page .segmented {
+    background: #f0f2eb;
+    border: 1px solid #e1e6dc;
+    padding: 3px;
+}
+
+.register-page .segmented button {
+    padding: 0 10px;
+    height: 34px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.register-page .segmented button[aria-pressed="true"] {
+    background: #00584e;
+    color: #ffffff;
+}
+
+.register-page .reg-back {
+    font-size: 0.85rem;
+    font-weight: 650;
+    color: #00584e;
+    white-space: nowrap;
+}
+
+.register-page .reg-back:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.register-page .auth-card h1 {
+    font-size: clamp(27px, 2.5vw, 39px);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: #103440;
+    margin: 0 0 6px;
+}
+
+.register-page .auth-card > p {
+    font-size: 14px;
+    margin: 0 0 14px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.register-page .field {
+    margin-bottom: 9px;
+    min-width: 0;
+}
+
+.register-page .field > label {
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.register-page .form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.register-page .input {
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    min-height: 40px;
+    font-size: 14px;
+    background: #ffffff;
+    border-color: #c9d4cf;
+    border-radius: 10px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.register-page .input:focus {
+    border-color: #287a68;
+    box-shadow: 0 0 0 3px rgba(40, 122, 104, 0.10);
+}
+
+.register-page .input-group {
+    position: relative;
+}
+
+.register-page .input-group .input {
+    padding-left: 38px;
+}
+
+.register-page .input-group .reg-secret {
+    padding-right: 40px;
+}
+
+.register-page .reg-input-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    color: #42635d;
+    pointer-events: none;
+}
+
+.register-page .input-group .reveal {
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.register-page .hint {
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+/* =========================================
+   TERMS AND CONDITIONS
+========================================= */
+
+.register-page .check {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.register-page .check input {
+    flex: none;
+    accent-color: #00584e;
+}
+
+/* =========================================
+   CREATE ACCOUNT BUTTON
+========================================= */
+
+.register-page .btn-primary {
+    background: #00584e;
+    min-height: 43px;
+    border-radius: 11px;
+    transition: background 0.2s ease;
+}
+
+.register-page .btn-primary:hover {
+    background: #00463e;
+}
+
+/* LOGIN LINK */
+
+.register-page .auth-links {
+    margin-top: 12px;
+}
+
+.register-page .auth-links a {
+    font-weight: 700;
+    color: #00584e;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Ensure role-specific fields remain hidden */
+
+.register-page [hidden] {
+    display: none !important;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.register-page .reg-footer {
+    background: #064747;
+    color: #f5f9f4;
+    min-height: 52px;
+    padding: 10px 4%;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+}
+
+.register-page .reg-footer .brand {
+    color: white;
+}
+
+.register-page .reg-footer .brand-mark {
+    width: 24px;
+    height: 24px;
+}
+
+.register-page .reg-footer > div {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-left: auto;
+}
+
+.register-page .reg-footer > div span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+
+    .register-page .auth {
+        grid-template-columns: 1fr;
+    }
+
+    .register-page .auth-aside {
+        padding: 22px 24px;
+    }
+
+    .register-page .auth-aside .brand {
+        margin-bottom: 12px;
+    }
+
+    .register-page .auth-aside h2 {
+        font-size: 30px;
+    }
+
+    .register-page .auth-aside ul,
+    .register-page .reg-art {
+        display: none;
+    }
+
+    .register-page .auth-main {
+        padding: 16px;
+    }
+
+    .register-page .auth-card {
+        padding: 22px;
+    }
+
+    .register-page .reg-footer > div {
+        margin-left: 0;
+    }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 480px) {
+
+    .register-page .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .register-page .auth-card {
+        padding: 18px;
+    }
+
+    .register-page .reg-top {
+        align-items: flex-start;
+    }
+
+    .register-page .reg-footer > div {
+        gap: 10px;
+    }
+
+}
